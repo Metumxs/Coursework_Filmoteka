@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using CourseworkFilmoteka.Models;
+
+
 namespace CourseworkFilmoteka
 {
     public class Program
@@ -5,6 +9,11 @@ namespace CourseworkFilmoteka
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Configure PostgreSQL database connection
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+            builder.Services.AddDbContext<FilmotekaContext>(options => options.UseNpgsql(connectionString));
 
             // Add services to the container.
             builder.Services.AddRazorPages();

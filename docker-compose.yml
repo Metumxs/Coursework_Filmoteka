@@ -1,8 +1,8 @@
 services:
+
   db-service:
     image: postgres:16-alpine
     environment:
-      # Читаємо змінні з .env файлу
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: filmoteka-db
