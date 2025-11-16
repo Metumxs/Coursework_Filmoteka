@@ -1,20 +1,32 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using CourseworkFilmoteka.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 
 namespace CourseworkFilmoteka.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly ILogger<IndexModel> _logger;
+        private readonly FilmotekaContext _context;
 
-        public IndexModel(ILogger<IndexModel> logger)
+        public IndexModel(FilmotekaContext context)
         {
-            _logger = logger;
+            _context = context;
         }
 
-        public void OnGet()
-        {
+        public IList<Movie> Movies { get; set; } = new List<Movie>();
 
+        public async Task OnGetAsync()
+        {
+            // Ми просимо EF Core негайно завантажити (Include)
+            // всі пов'язані дані, щоб уникнути проблеми N+1.
+            // .AsNoTracking() прискорює запити "лише для читання".
+            Movies = await _context.Movies
+                .Include(m => m.Directors) // Завантажити пов'язаних режисерів
+                .Include(m => m.Actors)    // Завантажити пов'язаних акторів
+                .Include(m => m.Genres)    // Завантажити пов'язані жанри
+                .AsNoTracking()
+                .OrderByDescending(m => m.ViewDate) // Показуємо спочатку ті, що переглянуті останніми
+                .ToListAsync();
         }
     }
 }

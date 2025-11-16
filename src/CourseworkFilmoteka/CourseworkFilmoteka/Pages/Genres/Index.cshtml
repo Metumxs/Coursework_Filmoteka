@@ -1,0 +1,34 @@
+﻿@page
+@model CourseworkFilmoteka.Pages.Genres.IndexModel
+@{
+    ViewData["Title"] = "Жанри";
+}
+
+<h1>Жанри</h1>
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">Додати новий жанр</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var genre in Model.Genres)
+        {
+            <tr>
+                <td>@genre.GenreId</td>
+                <td>@genre.Name</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@genre.GenreId">Редагувати</a> |
+                    <a asp-page="./Delete" asp-route-id="@genre.GenreId">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

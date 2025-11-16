@@ -1,0 +1,26 @@
+﻿@page "{id:int?}"
+@model CourseworkFilmoteka.Pages.Genres.DeleteModel
+@{
+    ViewData["Title"] = "Видалення жанру";
+}
+
+<h1>Видалення</h1>
+<h3 class="mb-4">Ви впевнені, що хочете видалити цей жанр?</h3>
+<div>
+    <h4>Жанр</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Genre.Name)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Genre.Name)
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Genre.GenreId" />
+        <input type="submit" value="Видалити" class="btn btn-danger" /> |
+        <a asp-page="./Index">Назад до списку</a>
+    </form>
+</div>

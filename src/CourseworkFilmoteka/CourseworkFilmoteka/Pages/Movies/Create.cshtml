@@ -1,0 +1,99 @@
+﻿@page
+@model CourseworkFilmoteka.Pages.Movies.CreateModel
+@{
+    ViewData["Title"] = "Додати фільм";
+}
+
+<h1>Додати новий фільм</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Movie.Title" class="control-label required">Назва</label>
+                <input asp-for="Movie.Title" class="form-control" />
+                <span asp-validation-for="Movie.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.OriginalTitle" class="control-label">Оригінальна назва</label>
+                <input asp-for="Movie.OriginalTitle" class="form-control" />
+                <span asp-validation-for="Movie.OriginalTitle" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.ReleaseYear" class="control-label">Рік випуску</label>
+                <input asp-for="Movie.ReleaseYear" class="form-control" type="number" />
+                <span asp-validation-for="Movie.ReleaseYear" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.DurationMinutes" class="control-label">Тривалість (хв)</label>
+                <input asp-for="Movie.DurationMinutes" class="form-control" type="number" />
+                <span asp-validation-for="Movie.DurationMinutes" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.Description" class="control-label">Опис</label>
+                <textarea asp-for="Movie.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Movie.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.PosterUrl" class="control-label">URL Зображення постера</label>
+                <input asp-for="Movie.PosterUrl" class="form-control" />
+                <span asp-validation-for="Movie.PosterUrl" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <div class="form-group mb-2">
+                <label class="control-label required">Режисери (оберіть одного або декількох)</label>
+                <select asp-for="SelectedDirectorsIds" asp-items="Model.DirectorsList" class="form-control" multiple size="5"></select>
+                <span asp-validation-for="SelectedDirectorsIds" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label class="control-label required">Актори (оберіть одного або декількох)</label>
+                <select asp-for="SelectedActorsIds" asp-items="Model.ActorsList" class="form-control" multiple size="8"></select>
+                <span asp-validation-for="SelectedActorsIds" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label class="control-label required">Жанри (оберіть один або декілька)</label>
+                <select asp-for="SelectedGenresIds" asp-items="Model.GenresList" class="form-control" multiple size="5"></select>
+                <span asp-validation-for="SelectedGenresIds" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <h4>Особисті нотатки</h4>
+
+            <div class="form-group mb-2">
+                <label asp-for="Movie.ViewDate" class="control-label">Дата перегляду</label>
+                <input asp-for="Movie.ViewDate" class="form-control" type="date" />
+                <span asp-validation-for="Movie.ViewDate" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.PersonalRating" class="control-label">Особиста оцінка (1-10)</label>
+                <input asp-for="Movie.PersonalRating" class="form-control" type="number" min="1" max="10" />
+                <span asp-validation-for="Movie.PersonalRating" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Movie.PersonalComment" class="control-label">Коментар</label>
+                <textarea asp-for="Movie.PersonalComment" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Movie.PersonalComment" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <div class="form-group mt-3">
+                <input type="submit" value="Створити" class="btn btn-primary" />
+                <a asp-page="/Index" class="btn btn-secondary">Скасувати</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

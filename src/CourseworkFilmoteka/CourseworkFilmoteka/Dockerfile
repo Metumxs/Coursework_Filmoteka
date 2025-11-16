@@ -5,18 +5,22 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
-EXPOSE 8081
-
+# EXPOSE 8081 # for https, but not needed for now
 
 # This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["CourseworkFilmoteka/CourseworkFilmoteka.csproj", "CourseworkFilmoteka/"]
-RUN dotnet restore "./CourseworkFilmoteka/CourseworkFilmoteka.csproj"
+
+#  оп≥юЇмо .csproj з поточного context (де в≥н ≥ лежить) у кор≥нь /src
+COPY ["CourseworkFilmoteka.csproj", "."]
+# «апускаЇмо restore
+RUN dotnet restore "./CourseworkFilmoteka.csproj"
+#  оп≥юЇмо решту файл≥в
 COPY . .
-WORKDIR "/src/CourseworkFilmoteka"
+# WORKDIR -в /src
 RUN dotnet build "./CourseworkFilmoteka.csproj" -c $BUILD_CONFIGURATION -o /app/build
+# ---  ≤Ќ≈÷№ ¬»ѕ–ј¬Ћ≈ЌЌя ---
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish

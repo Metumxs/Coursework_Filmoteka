@@ -1,0 +1,72 @@
+﻿@page "{id:int?}"
+@model CourseworkFilmoteka.Pages.Movies.DetailsModel
+@{
+    ViewData["Title"] = @Model.Movie.Title;
+}
+
+<h1>@Model.Movie.Title</h1>
+<h4 class_name="text-muted">@Model.Movie.OriginalTitle (@(Model.Movie.ReleaseYear.HasValue? Model.Movie.ReleaseYear.Value.ToString() : "..."))</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@(Model.Movie.PosterUrl ?? "https://placehold.co/400x600?text=No+Poster")"
+             class="img-fluid rounded"
+             alt="@Model.Movie.Title"
+             style="aspect-ratio: 2/3; object-fit: cover;">
+    </div>
+
+    <div class="col-md-8">
+
+        @if (Model.Movie.PersonalRating.HasValue)
+        {
+            <h3 class="mb-3">
+                <span class="badge bg-warning text-dark">★ @Model.Movie.PersonalRating / 10</span>
+            </h3>
+        }
+        <p class="card-text mb-3">
+            <strong>Останній перегляд:</strong>
+            @(Model.Movie.ViewDate.HasValue? Model.Movie.ViewDate.Value.ToString("dd.MM.yyyy") : "...")
+        </p>
+
+
+        <p class="card-text text-break" style="font-size: 1.1rem;">
+            @Model.Movie.Description
+        </p>
+
+        @if (!string.IsNullOrEmpty(Model.Movie.PersonalComment))
+        {
+            <div class="alert alert-secondary mt-3">
+                <h5 class="alert-heading">Особистий коментар:</h5>
+                <p class="text-break">@Model.Movie.PersonalComment</p>
+            </div>
+        }
+
+        <hr />
+
+        <div style="font-size: 1rem;">
+            <p class="mb-3 text-break">
+                <strong>Режисери:</strong>
+                @string.Join(", ", Model.Movie.Directors.Select(d => d.FullName))
+            </p>
+            <p class="mb-3 text-break">
+                <strong>Актори:</strong>
+                @string.Join(", ", Model.Movie.Actors.Select(a => a.FullName))
+            </p>
+            <p class="mb-3 text-break">
+                <strong>Жанри:</strong>
+                @foreach (var genre in Model.Movie.Genres)
+                {
+                    <span class="badge bg-secondary me-1">@genre.Name</span>
+                }
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<div class="card-footer text-center mt-4">
+    <a asp-page="./Edit" asp-route-id="@Model.Movie.MovieId" class="btn btn-warning">Редагувати</a>
+    <a asp-page="./Delete" asp-route-id="@Model.Movie.MovieId" class="btn btn-danger">Видалити</a>
+    <a asp-page="/Index" class="btn btn-secondary">Назад до списку</a>
+</div>

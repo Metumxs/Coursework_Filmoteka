@@ -29,7 +29,8 @@ CREATE TABLE "Movie" (
     CONSTRAINT "CK_Movie_ReleaseYear" CHECK ("ReleaseYear" > 1888),
     CONSTRAINT "CK_Movie_DurationMinutes" CHECK ("DurationMinutes" > 0),
     CONSTRAINT "CK_Movie_ViewDate" CHECK ("ViewDate" <= CURRENT_DATE),
-    CONSTRAINT "CK_Movie_PersonalRating" CHECK ("PersonalRating" >= 1 AND "PersonalRating" <= 10)
+    CONSTRAINT "CK_Movie_PersonalRating" CHECK ("PersonalRating" >= 1 AND "PersonalRating" <= 10),
+    CONSTRAINT "UQ_Movie_Title_Year" UNIQUE ("Title", "ReleaseYear")
 );
 
 CREATE TABLE "MovieGenre" (

@@ -1,0 +1,26 @@
+﻿@page "{id:int?}"
+@model CourseworkFilmoteka.Pages.Actors.DeleteModel
+@{
+    ViewData["Title"] = "Видалення актора";
+}
+
+<h1>Видалення</h1>
+<h3 class="mb-4">Ви впевнені, що хочете видалити цього актора?</h3>
+<div>
+    <h4>Актор</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Actor.FullName)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Actor.FullName)
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Actor.ActorId" />
+        <input type="submit" value="Видалити" class="btn btn-danger" /> |
+        <a asp-page="./Index">Назад до списку</a>
+    </form>
+</div>
