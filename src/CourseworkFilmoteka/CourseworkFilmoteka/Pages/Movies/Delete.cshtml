@@ -1,0 +1,57 @@
+﻿@page "{id:int?}"
+@model CourseworkFilmoteka.Pages.Movies.DeleteModel
+@{
+    ViewData["Title"] = "Видалення фільму";
+}
+
+<h1>Видалення</h1>
+<h3 class="mb-4 text-danger">Ви впевнені, що хочете видалити цей фільм?</h3>
+
+<div>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <img src="@(Model.Movie.PosterUrl ?? "https://placehold.co/400x600?text=No+Poster")"
+                 class="img-fluid rounded"
+                 alt="@Model.Movie.Title"
+                 style="aspect-ratio: 2/3; object-fit: cover;">
+        </div>
+
+        <div class="col-md-8">
+            <h3>@Model.Movie.Title</h3>
+            <h5 class="text-muted">@Model.Movie.OriginalTitle (@(Model.Movie.ReleaseYear.HasValue? Model.Movie.ReleaseYear.Value.ToString() : "..."))</h5>
+
+            @if (Model.Movie.PersonalRating.HasValue)
+            {
+                <h4 class="mb-3">
+                    <span class="badge bg-warning text-dark">★ @Model.Movie.PersonalRating / 10</span>
+                </h4>
+            }
+
+            <p class="card-text text-break" style="font-size: 1.1rem;">
+                @Model.Movie.Description
+            </p>
+
+            <hr />
+
+            <div style="font-size: 1rem;">
+                <p class="mb-1 text-break">
+                    <strong>Режисери:</strong>
+                    @string.Join(", ", Model.Movie.Directors.Select(d => d.FullName))
+                </p>
+                <p class="mb-1 text-break">
+                    <strong>Актори:</strong>
+                    @string.Join(", ", Model.Movie.Actors.Select(a => a.FullName))
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <form method="post" class="mt-3">
+        <input type="hidden" asp-for="Movie.MovieId" />
+        <input type="submit" value="Так, Видалити" class="btn btn-danger" />
+        <a asp-page="/Index" class="btn btn-secondary">Ні, Скасувати</a>
+    </form>
+</div>
