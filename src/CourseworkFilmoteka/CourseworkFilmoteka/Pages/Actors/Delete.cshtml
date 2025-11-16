@@ -18,9 +18,22 @@
         </dd>
     </dl>
 
-    <form method="post">
-        <input type="hidden" asp-for="Actor.ActorId" />
-        <input type="submit" value="Видалити" class="btn btn-danger" /> |
-        <a asp-page="./Index">Назад до списку</a>
-    </form>
+    @if (Model.CanBeDeleted)
+    {
+        <form method="post">
+            <input type="hidden" asp-for="Actor.ActorId" />
+            <input type="submit" value="Видалити" class="btn btn-danger" /> |
+            <a asp-page="./Index">Назад до списку</a>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <strong>Помилка:</strong> Цього актора не можна видалити.
+            Він досі пов'язаний з <strong>@Model.MovieCount</strong> фільмами.
+            <br />
+            (Спочатку видаліть цього актора зі складу всіх фільмів на сторінках редагування фільмів).
+        </div>
+        <a asp-page="./Index" class="btn btn-secondary">Назад до списку</a>
+    }
 </div>

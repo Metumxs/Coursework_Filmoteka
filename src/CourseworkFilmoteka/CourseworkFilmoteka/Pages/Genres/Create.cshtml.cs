@@ -32,7 +32,6 @@ namespace CourseworkFilmoteka.Pages.Genres
                 if (existingGenre != null)
                 {
                     ModelState.AddModelError("Genre.Name", "Жанр з такою назвою вже існує.");
-                    return Page();
                 }
             }
 

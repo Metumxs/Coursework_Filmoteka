@@ -37,11 +37,6 @@ namespace CourseworkFilmoteka.Pages.Genres
 
         public async Task<IActionResult> OnPostAsync()
         {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
             if (Genre != null && !string.IsNullOrEmpty(Genre.Name))
             {
                 var existingGenre = await _context.Genres
@@ -50,9 +45,13 @@ namespace CourseworkFilmoteka.Pages.Genres
 
                 if (existingGenre != null)
                 {
-                    ModelState.AddModelError("Genre.Name", "Жанр з такою назвою вже існує!");
-                    return Page();
+                    ModelState.AddModelError("Genre.Name", "Жанр з такою назвою вже існує.");
                 }
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return Page();
             }
 
             _context.Update(Genre);

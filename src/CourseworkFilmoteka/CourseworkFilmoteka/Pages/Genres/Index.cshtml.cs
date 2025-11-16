@@ -17,7 +17,7 @@ namespace CourseworkFilmoteka.Pages.Genres
 
         public async Task OnGetAsync()
         {
-            Genres = await _context.Genres.ToListAsync();
+            Genres = await _context.Genres.OrderBy(g => g.Name).ToListAsync();
         }
     }
 }
