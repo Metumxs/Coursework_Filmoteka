@@ -17,7 +17,7 @@ namespace CourseworkFilmoteka.Pages.Actors
         [BindProperty]
         public Actor Actor { get; set; } = default!;
 
-        // OnGet завантажує дані актора, якого ми хочемо редагувати
+
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)
@@ -37,7 +37,7 @@ namespace CourseworkFilmoteka.Pages.Actors
             return Page();
         }
 
-        // OnPost зберігає зміни
+
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)

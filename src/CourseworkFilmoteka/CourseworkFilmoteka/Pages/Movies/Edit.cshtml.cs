@@ -95,7 +95,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 var existingMovie = await _context.Movies
                     .FirstOrDefaultAsync(m => m.Title.ToLower() == Movie.Title.ToLower()
                                            && m.ReleaseYear == Movie.ReleaseYear
-                                           && m.MovieId != id); // <-- Ключова відмінність від Create
+                                           && m.MovieId != id); // Ключова відмінність від Create
 
                 if (existingMovie != null)
                 {
@@ -125,7 +125,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 return NotFound();
             }
 
-            // 1. Оновлюємо "прості" властивості (Title, Year тощо)
+            // 1. Оновлюємо властивості (Title, Year тощо)
             //    TryUpdateModelAsync - це безпечний спосіб оновити об'єкт
             //    даними з форми ([BindProperty] Movie)
             await TryUpdateModelAsync(
@@ -135,7 +135,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 m => m.Description, m => m.PosterUrl, m => m.ViewDate, m => m.PersonalRating,
                 m => m.PersonalComment);
 
-            // 2. Оновлюємо M:N зв'язки (Найскладніша частина)
+            // 2. Оновлюємо M:N зв'язки
             //    Ми завантажуємо НОВІ списки з БД...
             var selectedActors = await _context.Actors.Where(a => SelectedActorsIds.Contains(a.ActorId)).ToListAsync();
             var selectedDirectors = await _context.Directors.Where(d => SelectedDirectorsIds.Contains(d.DirectorId)).ToListAsync();

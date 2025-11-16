@@ -17,14 +17,11 @@ namespace CourseworkFilmoteka.Pages.Actors
         [BindProperty]
         public Actor Actor { get; set; } = default!;
 
-        // --- НОВІ ВЛАСТИВОСТІ ---
         // 'CanBeDeleted' буде контролювати, чи показувати кнопку "Видалити"
         public bool CanBeDeleted { get; set; } = true;
         public int MovieCount { get; set; } = 0;
-        // --- КІНЕЦЬ НОВИХ ВЛАСТИВОСТЕЙ ---
 
 
-        // --- ОНОВЛЕНИЙ OnGetAsync ---
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)
