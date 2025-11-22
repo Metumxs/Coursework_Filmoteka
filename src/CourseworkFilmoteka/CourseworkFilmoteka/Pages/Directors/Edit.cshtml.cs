@@ -17,6 +17,8 @@ namespace CourseworkFilmoteka.Pages.Directors
         [BindProperty]
         public Director Director { get; set; } = default!;
 
+        public string OriginalName { get; set; } = "";
+
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)
@@ -32,6 +34,9 @@ namespace CourseworkFilmoteka.Pages.Directors
             }
 
             Director = director;
+
+            OriginalName = director.FullName;
+
             return Page();
         }
 
@@ -51,7 +56,17 @@ namespace CourseworkFilmoteka.Pages.Directors
                 if (existingDirector != null)
                 {
                     ModelState.AddModelError("Director.FullName", "Режисер з таким ім'ям вже існує!");
-                    return Page();
+
+                    var originalDirectorFromDb = await _context.Directors
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(d => d.DirectorId == Director.DirectorId);
+
+                    if (originalDirectorFromDb != null)
+                    {
+                        OriginalName = originalDirectorFromDb.FullName;
+                    }
+
+                        return Page();
                 }
             }
 

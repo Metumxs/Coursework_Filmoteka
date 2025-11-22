@@ -17,6 +17,8 @@ namespace CourseworkFilmoteka.Pages.Genres
         [BindProperty]
         public Genre Genre { get; set; } = default!;
 
+        public string OriginalName { get; set; } = "";
+
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)
@@ -32,11 +34,19 @@ namespace CourseworkFilmoteka.Pages.Genres
             }
 
             Genre = genre;
+            
+            OriginalName = genre.Name;
+
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
             if (Genre != null && !string.IsNullOrEmpty(Genre.Name))
             {
                 var existingGenre = await _context.Genres
@@ -46,12 +56,18 @@ namespace CourseworkFilmoteka.Pages.Genres
                 if (existingGenre != null)
                 {
                     ModelState.AddModelError("Genre.Name", "Жанр з такою назвою вже існує.");
-                }
-            }
 
-            if (!ModelState.IsValid)
-            {
-                return Page();
+                    var originalGenreFromDb = await _context.Genres
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(g => g.GenreId == Genre.GenreId);
+
+                    if (originalGenreFromDb != null)
+                    {
+                        OriginalName = originalGenreFromDb.Name;
+                    }
+
+                        return Page();
+                }
             }
 
             _context.Update(Genre);

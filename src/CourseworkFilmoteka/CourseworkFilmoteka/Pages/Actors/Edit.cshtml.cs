@@ -17,6 +17,7 @@ namespace CourseworkFilmoteka.Pages.Actors
         [BindProperty]
         public Actor Actor { get; set; } = default!;
 
+        public string OriginalName { get; set; } = "";
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -25,7 +26,6 @@ namespace CourseworkFilmoteka.Pages.Actors
                 return NotFound();
             }
 
-            // Знаходимо актора в БД за його Id
             var actor = await _context.Actors.FirstOrDefaultAsync(m => m.ActorId == id);
 
             if (actor == null)
@@ -34,9 +34,11 @@ namespace CourseworkFilmoteka.Pages.Actors
             }
 
             Actor = actor;
+
+            OriginalName = actor.FullName;
+
             return Page();
         }
-
 
         public async Task<IActionResult> OnPostAsync()
         {
@@ -45,8 +47,7 @@ namespace CourseworkFilmoteka.Pages.Actors
                 return Page();
             }
 
-            // Перевіряємо, чи не намагаємося ми перейменувати актора на ім'я, яке ВЖЕ існує
-            // і належить ІНШОМУ актору (інший ActorId).
+            // Перевірка на дублікат
             if (Actor != null && !string.IsNullOrEmpty(Actor.FullName))
             {
                 var existingActor = await _context.Actors
@@ -56,7 +57,20 @@ namespace CourseworkFilmoteka.Pages.Actors
                 if (existingActor != null)
                 {
                     ModelState.AddModelError("Actor.FullName", "Актор з таким ім'ям вже існує!");
-                    return Page(); // Повертаємо сторінку, не зберігаючи
+
+                    // ВІДНОВЛЮЄМО ОРИГІНАЛЬНЕ ІМ'Я ДЛЯ ЗАГОЛОВКА
+                    // Бо зараз в 'Actor.FullName' лежить те, що ввів користувач (дублікат).
+                    // Нам треба дістати з бази те, що було раніше.
+                    var originalActorFromDb = await _context.Actors
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(a => a.ActorId == Actor.ActorId);
+
+                    if (originalActorFromDb != null)
+                    {
+                        OriginalName = originalActorFromDb.FullName;
+                    }
+
+                    return Page();
                 }
             }
 
