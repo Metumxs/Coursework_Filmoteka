@@ -1,5 +1,5 @@
 ﻿using CourseworkFilmoteka.Models;
-using Microsoft.AspNetCore.Mvc; // Потрібно для [BindProperty]
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +14,7 @@ namespace CourseworkFilmoteka.Pages
             _context = context;
         }
 
-        // --- Властивості для пошуку (SupportsGet = true дозволяє читати з URL) ---
+        // Властивості для пошуку (SupportsGet = true дозволяє читати з URL)
         [BindProperty(SupportsGet = true)]
         public string? SearchTitle { get; set; }
 
@@ -23,7 +23,7 @@ namespace CourseworkFilmoteka.Pages
 
         [BindProperty(SupportsGet = true)]
         public int? MinRating { get; set; }
-        // --- Кінець властивостей для пошуку ---
+        //
 
         public IList<Movie> Movies { get; set; } = new List<Movie>();
 
