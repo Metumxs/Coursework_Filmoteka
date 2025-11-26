@@ -29,7 +29,7 @@ namespace CourseworkFilmoteka.Pages.Actors
                 return NotFound();
             }
 
-            // Ми ПОВИННІ завантажити .Include(a => a.Movies),
+            // Потрібно завантажити .Include(a => a.Movies),
             // щоб перевірити наявність зв'язків
             var actor = await _context.Actors
                 .Include(a => a.Movies)
@@ -77,7 +77,7 @@ namespace CourseworkFilmoteka.Pages.Actors
             if (Actor.Movies.Count > 0)
             {
                 // Це не повинно статися, якщо кнопка була схована,
-                // але це захист від прямих POST-запитів.
+                // але це захист від прямих POST-запитів
                 ModelState.AddModelError(string.Empty, $"Неможливо видалити актора, оскільки він пов'язаний з {Actor.Movies.Count} фільмами.");
 
                 // Перезаповнюємо дані для сторінки

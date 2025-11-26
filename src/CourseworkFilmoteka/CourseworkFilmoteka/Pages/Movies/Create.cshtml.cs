@@ -32,17 +32,16 @@ namespace CourseworkFilmoteka.Pages.Movies
         public List<int>? SelectedGenresIds { get; set; } = new();
 
 
-        // --- GET: Коли сторінка завантажується ---
-        // Нам потрібно завантажити довідники, щоб показати їх у формі
+
         public async Task OnGetAsync()
         {
-            // Завантажуємо списки з БД і сортуємо їх за алфавітом
+            // Завантажуємо довідники, щоб показати їх у формі
+            // (списки з БД), і сортуємо їх за алфавітом
             DirectorsList = new SelectList(await _context.Directors.OrderBy(d => d.FullName).ToListAsync(), "DirectorId", "FullName");
             ActorsList = new SelectList(await _context.Actors.OrderBy(a => a.FullName).ToListAsync(), "ActorId", "FullName");
             GenresList = new SelectList(await _context.Genres.OrderBy(g => g.Name).ToListAsync(), "GenreId", "Name");
         }
 
-        // --- POST: Коли користувач натискає "Зберегти" ---
         public async Task<IActionResult> OnPostAsync()
         {
             // 1. Кастомна валідація M:N (списки)
@@ -79,7 +78,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 }
             }
 
-            // АВТОМАТИЧНА валідація (з [Range], [Required] у Movie.cs)
+            // Автоматична валідація (атрибути у Movie.cs)
             if (!ModelState.IsValid)
             {
                 await OnGetAsync(); // Перезавантажуємо списки

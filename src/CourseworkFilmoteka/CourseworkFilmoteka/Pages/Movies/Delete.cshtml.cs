@@ -50,7 +50,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 return NotFound();
             }
 
-            // 1. Завантажуємо фільм РАЗОМ З УСІМА ЙОГО ЗВ'ЯЗКАМИ
+            // 1. Завантажуємо фільм разов з усіма його зв'язками
             var movie = await _context.Movies
                 .Include(m => m.Actors)
                 .Include(m => m.Directors)
@@ -61,7 +61,7 @@ namespace CourseworkFilmoteka.Pages.Movies
             {
                 Movie = movie;
 
-                // 2. ЯВНО ВИДАЛЯЄМО ЗВ'ЯЗКИ
+                // 2. Явно видаляємо всі зв'язки у проміжних таблицях
                 movie.Actors.Clear();
                 movie.Directors.Clear();
                 movie.Genres.Clear();

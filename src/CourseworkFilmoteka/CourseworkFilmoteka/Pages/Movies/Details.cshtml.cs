@@ -14,7 +14,6 @@ namespace CourseworkFilmoteka.Pages.Movies
             _context = context;
         }
 
-        // Властивість для зберігання нашого фільму
         public Movie Movie { get; set; } = default!;
 
         // OnGet завантажує один фільм за 'id' з URL
@@ -26,7 +25,7 @@ namespace CourseworkFilmoteka.Pages.Movies
             }
 
             // Використовуємо .Include()
-            // щоб завантажити ВСІ пов'язані дані для цього ОДНОГО фільму.
+            // щоб завантажити всі пов'язані дані для цього ОДНОГО фільму.
             var movie = await _context.Movies
                 .Include(m => m.Directors)
                 .Include(m => m.Actors)

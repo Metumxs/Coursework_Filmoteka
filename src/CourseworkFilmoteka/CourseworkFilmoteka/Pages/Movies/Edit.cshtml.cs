@@ -30,7 +30,7 @@ namespace CourseworkFilmoteka.Pages.Movies
         public List<int>? SelectedGenresIds { get; set; }
 
 
-        // --- GET: Завантажуємо фільм та довідники ---
+        // Завантажуємо фільм та довідники ---
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)
@@ -38,7 +38,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 return NotFound();
             }
 
-            // 1. Завантажуємо сам фільм ТА пов'язані з ним M:N колекції
+            // 1. Завантажуємо сам фільм та пов'язані з ним M:N колекції
             var movie = await _context.Movies
                 .Include(m => m.Directors)
                 .Include(m => m.Actors)
@@ -65,10 +65,9 @@ namespace CourseworkFilmoteka.Pages.Movies
             return Page();
         }
 
-        // --- POST: Зберігаємо зміни ---
+        // Зберігаємо зміни ---
         public async Task<IActionResult> OnPostAsync(int id)
         {
-            // --- ПОЧАТОК ВАЛІДАЦІЇ ---
             // 1. Кастомна валідація M:N (списки)
             if (SelectedActorsIds == null || SelectedActorsIds.Count == 0)
             {
@@ -89,7 +88,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 ModelState.AddModelError("Movie.ViewDate", "Дата перегляду не може бути у майбутньому!");
             }
 
-            // 3. Кастомна валідація дублікатів (Title + Year), ІГНОРУЮЧИ САМОГО СЕБЕ
+            // 3. Кастомна валідація дублікатів (Title + Year), ігноруємо поточний запис
             if (!string.IsNullOrEmpty(Movie.Title))
             {
                 var existingMovie = await _context.Movies
@@ -103,16 +102,14 @@ namespace CourseworkFilmoteka.Pages.Movies
                 }
             }
 
-            // 4. АВТОМАТИЧНА валідація (з [Range], [Required] у Movie.cs)
+            // 4. Автоматична валідація (з [Range], [Required] у Movie.cs)
             if (!ModelState.IsValid)
             {
-                // Якщо валідація не пройдена, ми МУСИМО перезавантажити довідники
+                // Якщо валідація не пройдена,перезавантажуємо довідники
                 await OnGetAsync(id);
                 return Page();
             }
-            // --- КІНЕЦЬ ВАЛІДАЦІЇ ---
 
-            // --- ПОЧАТОК ЗБЕРЕЖЕННЯ ---
             // Знаходимо фільм, який ми редагуємо, ВЖЕ з його поточними M:N зв'язками
             var movieToUpdate = await _context.Movies
                 .Include(m => m.Directors)
@@ -126,7 +123,7 @@ namespace CourseworkFilmoteka.Pages.Movies
             }
 
             // 1. Оновлюємо властивості (Title, Year тощо)
-            //    TryUpdateModelAsync - це безпечний спосіб оновити об'єкт
+            //    TryUpdateModelAsync -  безпечний спосіб оновити об'єкт
             //    даними з форми ([BindProperty] Movie)
             await TryUpdateModelAsync(
                 movieToUpdate,
@@ -136,20 +133,19 @@ namespace CourseworkFilmoteka.Pages.Movies
                 m => m.PersonalComment);
 
             // 2. Оновлюємо M:N зв'язки
-            //    Ми завантажуємо НОВІ списки з БД...
+            //    Завантажуємо НОВІ списки з БД
             var selectedActors = await _context.Actors.Where(a => SelectedActorsIds.Contains(a.ActorId)).ToListAsync();
             var selectedDirectors = await _context.Directors.Where(d => SelectedDirectorsIds.Contains(d.DirectorId)).ToListAsync();
             var selectedGenres = await _context.Genres.Where(g => SelectedGenresIds.Contains(g.GenreId)).ToListAsync();
 
-            //    ... і просто ЗАМІНЮЄМО ними старі колекції.
+            // Замінюємо ними старі колекції
             movieToUpdate.Actors = selectedActors;
             movieToUpdate.Directors = selectedDirectors;
             movieToUpdate.Genres = selectedGenres;
 
             try
             {
-                // 3. EF Core автоматично побачить всі зміни (і в Movie,
-                //    і в проміжних таблицях) і збереже їх.
+                // 3. Зберігаємо зміни в БД
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateException ex)
