@@ -44,7 +44,7 @@ namespace CourseworkFilmoteka.Pages.Movies
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // 1. Кастомна валідація M:N (списки)
+            // Кастомна валідація M:N (списки)
             if (SelectedActorsIds == null || SelectedActorsIds.Count == 0)
             {
                 ModelState.AddModelError("SelectedActorsIds", "Будь ласка, оберіть принаймні одного актора!");
@@ -58,7 +58,7 @@ namespace CourseworkFilmoteka.Pages.Movies
                 ModelState.AddModelError("SelectedGenresIds", "Будь ласка, оберіть принаймні один жанр!");
             }
 
-            // 2. Кастомна валідація дати
+            // Кастомна валідація дати
             if (Movie.ViewDate.HasValue && Movie.ViewDate > DateOnly.FromDateTime(DateTime.UtcNow))
             {
                 ModelState.AddModelError("Movie.ViewDate", "Дата перегляду не може бути у майбутньому!");
